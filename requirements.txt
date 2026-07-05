@@ -1,2 +1,4 @@
 openai
-python-dotenvss
+python-dotenv
+tavily-python
+flask

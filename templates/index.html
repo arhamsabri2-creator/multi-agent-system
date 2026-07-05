@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multi-Agent Content System</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 900px;
+            margin: 50px auto;
+            padding: 0 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+        }
+        input[type="text"] {
+            width: 70%;
+            padding: 10px;
+            font-size: 16px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            padding: 10px 20px;
+            font-size: 16px;
+            background-color: #333;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        button:hover {
+            background-color: #555;
+        }
+        .section {
+            background-color: white;
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .section h2 {
+            color: #333;
+            margin-top: 0;
+        }
+        pre {
+            white-space: pre-wrap;
+            font-family: Arial, sans-serif;
+            font-size: 15px;
+            line-height: 1.6;
+        }
+        .loading {
+            display: none;
+            margin-top: 20px;
+            font-size: 16px;
+            color: #555;
+        }
+    </style>
+</head>
+<body>
+    <h1>Multi-Agent Content System</h1>
+    <p>Enter a topic and four AI agents will research, write, edit, and generate headlines for you.</p>
+
+    <form method="POST" onsubmit="showLoading()">
+        <input type="text" name="topic" placeholder="Enter a topic..." value="{{ topic or '' }}" required>
+        <button type="submit">Generate</button>
+    </form>
+
+    <p class="loading" id="loadingMsg">Agents are working... this may take 30 seconds.</p>
+
+    {% if article %}
+    <div class="section">
+        <h2>Final Article</h2>
+        <pre>{{ article }}</pre>
+    </div>
+    {% endif %}
+
+    {% if headlines %}
+    <div class="section">
+        <h2>Headline Options</h2>
+        <pre>{{ headlines }}</pre>
+    </div>
+    {% endif %}
+
+    <script>
+        function showLoading() {
+            document.getElementById("loadingMsg").style.display = "block";
+        }
+    </script>
+</body>
+</html>
